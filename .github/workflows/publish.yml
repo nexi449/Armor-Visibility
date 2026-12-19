@@ -1,0 +1,86 @@
+name: Publish release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: ${{ matrix.project }}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: ArmorVisibility-Fabric-26.4-26.4.1
+            java: "25"
+            loader: fabric
+            game-versions: |
+              26.4
+              26.4.1
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4
+            os: windows-latest
+            java: "25"
+            loader: neoforge
+            game-versions: |
+              26.4
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1
+            os: windows-latest
+            java: "25"
+            loader: neoforge
+            game-versions: |
+              26.4.1
+
+    steps:
+      - name: Check publishing configuration
+        shell: bash
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_API_KEY }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+        run: |
+          test -n "$MODRINTH_TOKEN" || { echo "::error::Add the MODRINTH_TOKEN repository secret."; exit 1; }
+          test -n "$CURSEFORGE_TOKEN" || { echo "::error::Add the CURSEFORGE_API_KEY repository secret."; exit 1; }
+          test -n "$CURSEFORGE_PROJECT_ID" || { echo "::error::Add the CURSEFORGE_PROJECT_ID repository variable."; exit 1; }
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: gradle
+          cache-dependency-path: ${{ matrix.project }}/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Get release version
+        id: release
+        shell: bash
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build mod (Unix)
+        if: runner.os != 'Windows'
+        working-directory: ${{ matrix.project }}
+        run: ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
+
+      - name: Build mod (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ matrix.project }}
+        run: .\gradlew.bat --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
+
+      - name: Publish to Modrinth and CurseForge
+        uses: Kira-NT/mc-publish@v3
+        with:
+          modrinth-id: armorvisibility
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
+          files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          version: ${{ steps.release.outputs.version }}
+          version-type: ${{ github.event.release.prerelease && 'beta' || 'release' }}
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.game-versions }}
+          environment: client

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "armorvisibility",
+  "version": "${version}",
+  "name": "Armor Visibility",
+  "description": "A mod that allows you to hide your armor",
+  "authors": [
+    "nexi499"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/project/armorvisibility",
+    "issues": "https://github.com/nexi449/Armor-Visibility/issues",
+    "sources": "https://github.com/nexi449/Armor-Visibility"
+  },
+  "license": "ARR",
+  "icon": "assets/armorvisibility/icon.png",
+  "custom": {
+    "modmenu": {
+      "Message": "Thank you so much for downloading my mod! <3",
+      "links": {
+        "Modrinth": "https://modrinth.com/project/armorvisibility",
+        "Bug Reports": "https://github.com/nexi449/Armor-Visibility/issues",
+        "Author's Github": "https://github.com/nexi449"
+      }
+    }
+  },
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.armorvisibility.ArmorClient"
+    ],
+    "modmenu": [
+      "com.example.armorvisibility.compat.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "armorvisibility.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": ">=26.4 <26.5",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

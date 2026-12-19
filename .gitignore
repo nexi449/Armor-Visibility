@@ -6,10 +6,12 @@ LICENSE
 # ignore everything in each module except src
 ArmorVisibility-Fabric/*
 ArmorVisibility-Fabric-26.1-26.3/*
+ArmorVisibility-Fabric-26.4-26.4.1/*
 ArmorVisibility-Neoforge/*
 ArmorVisibility-Neoforge-26.3/*
 ArmorVisibility-Quilt/*
 ArmorVisibility-Quilt-26.1-26.3/*
+ArmorVisibility-Quilt-26.4-26.4.1/*
 
 # keep source trees and root docs
 !ArmorVisibility-Fabric/
@@ -19,6 +21,19 @@ ArmorVisibility-Quilt-26.1-26.3/*
 !ArmorVisibility-Fabric-26.1-26.3/
 !ArmorVisibility-Fabric-26.1-26.3/src/
 !ArmorVisibility-Fabric-26.1-26.3/src/**
+
+!ArmorVisibility-Fabric-26.4-26.4.1/
+!ArmorVisibility-Fabric-26.4-26.4.1/build.gradle
+!ArmorVisibility-Fabric-26.4-26.4.1/gradle.properties
+!ArmorVisibility-Fabric-26.4-26.4.1/settings.gradle
+!ArmorVisibility-Fabric-26.4-26.4.1/gradlew
+!ArmorVisibility-Fabric-26.4-26.4.1/gradlew.bat
+!ArmorVisibility-Fabric-26.4-26.4.1/gradle/
+!ArmorVisibility-Fabric-26.4-26.4.1/gradle/wrapper/
+!ArmorVisibility-Fabric-26.4-26.4.1/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibility-Fabric-26.4-26.4.1/gradle/wrapper/gradle-wrapper.properties
+!ArmorVisibility-Fabric-26.4-26.4.1/src/
+!ArmorVisibility-Fabric-26.4-26.4.1/src/**
 
 !ArmorVisibility-Neoforge/
 !ArmorVisibility-Neoforge/src/
@@ -36,6 +51,19 @@ ArmorVisibility-Quilt-26.1-26.3/*
 !ArmorVisibility-Quilt-26.1-26.3/src/
 !ArmorVisibility-Quilt-26.1-26.3/src/**
 
+!ArmorVisibility-Quilt-26.4-26.4.1/
+!ArmorVisibility-Quilt-26.4-26.4.1/build.gradle
+!ArmorVisibility-Quilt-26.4-26.4.1/gradle.properties
+!ArmorVisibility-Quilt-26.4-26.4.1/settings.gradle
+!ArmorVisibility-Quilt-26.4-26.4.1/gradlew
+!ArmorVisibility-Quilt-26.4-26.4.1/gradlew.bat
+!ArmorVisibility-Quilt-26.4-26.4.1/gradle/
+!ArmorVisibility-Quilt-26.4-26.4.1/gradle/wrapper/
+!ArmorVisibility-Quilt-26.4-26.4.1/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibility-Quilt-26.4-26.4.1/gradle/wrapper/gradle-wrapper.properties
+!ArmorVisibility-Quilt-26.4-26.4.1/src/
+!ArmorVisibility-Quilt-26.4-26.4.1/src/**
+
 ArmorVisibilty-Forge-1.21.1-26.3/*
 !ArmorVisibilty-Forge-1.21.1-26.3/
 !ArmorVisibilty-Forge-1.21.1-26.3/*/
@@ -49,3 +77,20 @@ ArmorVisibilty-Neoforge-1.21.1-26.3/*
 ArmorVisibilty-Neoforge-1.21.1-26.3/*/*
 !ArmorVisibilty-Neoforge-1.21.1-26.3/*/src/
 !ArmorVisibilty-Neoforge-1.21.1-26.3/*/src/**
+
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/build.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle.properties
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/settings.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradlew.bat
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle/wrapper/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle/wrapper/gradle-wrapper.properties
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/build.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradle.properties
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/settings.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradlew.bat
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradle/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradle/wrapper/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1/gradle/wrapper/gradle-wrapper.properties
