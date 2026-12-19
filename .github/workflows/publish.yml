@@ -12,7 +12,6 @@ permissions:
 jobs:
   publish:
     name: ${{ matrix.project }}
-    if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -56,8 +55,10 @@ jobs:
           test -n "$CURSEFORGE_PROJECT_ID" || { echo "::error::Add the CURSEFORGE_PROJECT_ID repository variable."; exit 1; }
 
       - uses: actions/checkout@v4
+        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
 
       - uses: actions/setup-java@v4
+        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -67,22 +68,24 @@ jobs:
       - name: Get release version
         id: release
         shell: bash
+        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         run: |
           tag=${GITHUB_REF_NAME%-quilt}
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
       - name: Build mod (Unix)
-        if: runner.os != 'Windows'
+        if: runner.os != 'Windows' && (github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt')
         working-directory: ${{ matrix.project }}
         run: bash ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Build mod (Windows)
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && (github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt')
         shell: pwsh
         working-directory: ${{ matrix.project }}
         run: .\gradlew.bat --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Publish to Modrinth and CurseForge
+        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: armorvisibility
