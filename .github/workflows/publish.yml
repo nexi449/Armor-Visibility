@@ -40,11 +40,11 @@ jobs:
         shell: bash
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_API_KEY }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
           CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
         run: |
           test -n "$MODRINTH_TOKEN" || { echo "::error::Add the MODRINTH_TOKEN repository secret."; exit 1; }
-          test -n "$CURSEFORGE_TOKEN" || { echo "::error::Add the CURSEFORGE_API_KEY repository secret."; exit 1; }
+          test -n "$CURSEFORGE_TOKEN" || { echo "::error::Add the CURSEFORGE_UPLOAD_TOKEN repository secret."; exit 1; }
           test -n "$CURSEFORGE_PROJECT_ID" || { echo "::error::Add the CURSEFORGE_PROJECT_ID repository variable."; exit 1; }
 
       - uses: actions/checkout@v4
@@ -78,7 +78,7 @@ jobs:
           modrinth-id: armorvisibility
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
-          curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
+          curseforge-token: ${{ secrets.CURSEFORGE_UPLOAD_TOKEN }}
           files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
           version: ${{ steps.release.outputs.version }}
           version-type: release
