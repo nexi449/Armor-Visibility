@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - v0.40.1
+      - v0.40.1-quilt
 
 permissions:
   contents: read
@@ -11,6 +12,7 @@ permissions:
 jobs:
   publish:
     name: ${{ matrix.project }}
+    if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -19,6 +21,12 @@ jobs:
           - project: ArmorVisibility-Fabric-26.4-26.4.1
             java: "25"
             loader: fabric
+            game-versions: |
+              26.4
+              26.4.1
+          - project: ArmorVisibility-Quilt-26.4-26.4.1
+            java: "25"
+            loader: quilt
             game-versions: |
               26.4
               26.4.1
@@ -59,7 +67,9 @@ jobs:
       - name: Get release version
         id: release
         shell: bash
-        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+        run: |
+          tag=${GITHUB_REF_NAME%-quilt}
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
       - name: Build mod (Unix)
         if: runner.os != 'Windows'
