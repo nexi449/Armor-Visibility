@@ -37,7 +37,7 @@ ArmorVisibility supports Fabric, Quilt, Forge and NeoForge.
 
 ## Publishing new versions
 
-The automated publishing workflow runs only for a newly published GitHub Release. It uploads only the generated JAR files for Fabric and NeoForge on Minecraft 26.4 and 26.4.1 to Modrinth and CurseForge. This README is not included in either upload, and existing releases are not republished.
+The automated publishing workflow runs only when the `v0.40.1` Git tag is pushed. It uploads only the generated JAR files for Fabric and NeoForge on Minecraft 26.4 and 26.4.1 to Modrinth and CurseForge. This README is not included in either upload, and existing versions are not republished.
 
 Quilt 26.4 and 26.4.1 are not included in the publishing workflow because the available Quilt Loader does not meet Fabric API's minimum Fabric Loader version. Official Forge builds are not available for Minecraft 26.x, so those versions use NeoForge.
 
