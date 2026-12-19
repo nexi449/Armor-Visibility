@@ -64,7 +64,7 @@ jobs:
       - name: Build mod (Unix)
         if: runner.os != 'Windows'
         working-directory: ${{ matrix.project }}
-        run: ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
+        run: bash ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Build mod (Windows)
         if: runner.os == 'Windows'
