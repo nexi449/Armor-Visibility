@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.armorvisibility.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ArmorFeatureRendererMixin",
+    "EquipmentLayerRendererMixin",
+    "ItemInHandLayerMixin",
+    "FirstPersonOffhandRendererMixin",
+    "ItemStackRenderStateLayerMixin",
+    "OffhandSpecialModelRendererMixin",
+    "OffhandShieldRendererMixin",
+    "OffhandTridentRendererMixin",
+    "OffhandShieldPatternMixin",
+    "CapeFeatureRendererMixin",
+    "ElytraFeatureRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
