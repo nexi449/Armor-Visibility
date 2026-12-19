@@ -1,8 +1,9 @@
 name: Publish release
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - v0.40.1
 
 permissions:
   contents: read
@@ -80,7 +81,7 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_API_KEY }}
           files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
           version: ${{ steps.release.outputs.version }}
-          version-type: ${{ github.event.release.prerelease && 'beta' || 'release' }}
+          version-type: release
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.game-versions }}
           environment: client
