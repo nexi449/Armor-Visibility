@@ -6,9 +6,9 @@ Use a mod file made for your exact Minecraft version and mod loader. The current
 
 | Loader | Minecraft versions represented in the project |
 | --- | --- |
-| Fabric | 1.21.1–1.21.11 and 26.1–26.3 |
-| Quilt | 1.21.1–1.21.11 and 26.1–26.3 |
-| NeoForge | 1.21.1–1.21.11 and 26.1–26.3 |
+| Fabric | 1.21.1–1.21.11 and 26.1–26.4.1 |
+| Quilt | 1.21.1–1.21.11 and 26.1–26.4.1 |
+| NeoForge | 1.21.1–1.21.11 and 26.1–26.4.1 |
 | Forge | 1.21.1, 1.21.3–1.21.11, and 26.1–26.3 (Forge has no 1.21.2 release) |
 
 The version-specific project folders are not interchangeable. Download a release from [Modrinth](https://modrinth.com/project/armorvisibility) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/armorvisibility) and check its game-version and loader labels before installing it. NeoForge 1.21.1–1.21.10 have separate projects adapted to their rendering APIs alongside the existing 1.21.11 and 26.x projects.
