@@ -41,7 +41,7 @@ The automated publishing workflow runs only when the `v0.40.1` Git tag is pushed
 
 Quilt 26.4 and 26.4.1 are not included in the publishing workflow because the available Quilt Loader does not meet Fabric API's minimum Fabric Loader version. Official Forge builds are not available for Minecraft 26.x, so those versions use NeoForge.
 
-Before publishing, configure the GitHub Actions secrets `MODRINTH_TOKEN` and `CURSEFORGE_UPLOAD_TOKEN`, and the repository variable `CURSEFORGE_PROJECT_ID`. `CURSEFORGE_UPLOAD_TOKEN` must be an author upload token from [CurseForge's author token page](https://authors-old.curseforge.com/account/api-tokens); the newer CurseForge for Studios API key is for a different API. Never put tokens in source files or workflow YAML.
+Before publishing, configure the GitHub Actions secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`, and the repository variable `CURSEFORGE_PROJECT_ID`. `CURSEFORGE_TOKEN` must be an author upload token from [CurseForge's author token page](https://authors-old.curseforge.com/account/api-tokens); the newer CurseForge for Studios API key is for a different API. Never put tokens in source files or workflow YAML.
 
 ---
 
