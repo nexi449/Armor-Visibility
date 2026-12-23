@@ -91,19 +91,10 @@ public abstract class ArmorFeatureRendererMixin {
             EquipmentSlot slot,
             int packedLight,
             HumanoidModel<?> model,
-            float limbAngle,
-            float limbDistance,
-            float partialTick,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch,
             CallbackInfo ci
     ) {
         ItemStack stack = entity.getItemBySlot(slot);
         if (stack.is(Items.ELYTRA)) {
-            if (!ArmorConfig.INSTANCE.shouldKeepElytraVisible()) {
-                ci.cancel();
-            }
             return;
         }
 
@@ -112,7 +103,9 @@ public abstract class ArmorFeatureRendererMixin {
         }
 
         armorvisibility$piecePreviousState = ArmorRenderContext.setCurrentState(
-                slot, ArmorConfig.INSTANCE.getArmorOpacity(slot), true);
+                slot, ArmorConfig.INSTANCE.getArmorOpacity(slot), true,
+                ArmorConfig.INSTANCE.shouldShowTrim(slot),
+                ArmorConfig.INSTANCE.getTrimOpacity(slot), false);
 
         if (!ArmorConfig.INSTANCE.isArmorVisible()
                 || ArmorConfig.INSTANCE.isArmorPartHidden(slot)) {
@@ -130,12 +123,6 @@ public abstract class ArmorFeatureRendererMixin {
             EquipmentSlot slot,
             int packedLight,
             HumanoidModel<?> model,
-            float limbAngle,
-            float limbDistance,
-            float partialTick,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch,
             CallbackInfo ci
     ) {
         if (armorvisibility$piecePreviousState != null
@@ -154,6 +141,27 @@ public abstract class ArmorFeatureRendererMixin {
         return stack.hasFoil() && (slot == null
                 || !ArmorRenderContext.shouldApplySettings()
                 || ArmorConfig.INSTANCE.shouldShowGlint(slot));
+    }
+
+    @Inject(method = "renderTrim", at = @At("HEAD"), cancellable = true)
+    private void armorvisibility$hideTrim(CallbackInfo ci) {
+        if (ArmorRenderContext.shouldApplySettings()
+                && (!ArmorRenderContext.shouldShowTrim()
+                || ArmorRenderContext.getTrimOpacity() <= 0.0F)) {
+            ci.cancel();
+        }
+    }
+
+    @org.spongepowered.asm.mixin.injection.ModifyVariable(
+            method = "renderTrim", at = @At("HEAD"), argsOnly = true, ordinal = 0
+    )
+    private MultiBufferSource armorvisibility$applyTrimOpacity(MultiBufferSource buffers) {
+        if (!ArmorRenderContext.shouldApplySettings()
+                || !ArmorRenderContext.shouldShowTrim()) {
+            return buffers;
+        }
+        return com.example.armorvisibility.ArmorOpacityRenderBuffers.withOpacity(
+                buffers, ArmorRenderContext.getTrimOpacity());
     }
 
     @Redirect(

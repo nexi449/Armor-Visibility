@@ -85,8 +85,10 @@ public abstract class ArmorFeatureRendererMixin {
         boolean appliesSettings = !(ArmorConfig.INSTANCE.isPlayerOnly() && state.entityType != EntityType.PLAYER)
                 && (!isOtherPlayer(state) || ArmorConfig.INSTANCE.shouldHideForOtherPlayers());
         float opacity = appliesSettings ? ArmorConfig.INSTANCE.getArmorOpacity(slot) : 1.0F;
+        boolean trimVisible = !appliesSettings || ArmorConfig.INSTANCE.shouldShowTrim(slot);
+        float trimOpacity = appliesSettings ? ArmorConfig.INSTANCE.getTrimOpacity(slot) : 1.0F;
         ArmorRenderContext.State previousState =
-                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings);
+                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings, trimVisible, trimOpacity, false);
         try {
             equipmentRenderer.render(layerType, equipmentAsset, model, modelState, armorStack, matrices, queue, light, overlay);
         } finally {

@@ -24,9 +24,29 @@ public final class ArmorRenderContext {
         return state != null && state.applySettings();
     }
 
+    public static boolean shouldShowTrim() {
+        State state = CURRENT_STATE.get();
+        return state == null || state.trimVisible();
+    }
+
+    public static float getTrimOpacity() {
+        State state = CURRENT_STATE.get();
+        return state == null ? 1.0F : state.trimOpacity();
+    }
+
+    public static boolean isElytra() {
+        State state = CURRENT_STATE.get();
+        return state != null && state.elytra();
+    }
+
     public static State setCurrentState(EquipmentSlot slot, float opacity, boolean applySettings) {
+        return setCurrentState(slot, opacity, applySettings, true, 1.0F, false);
+    }
+
+    public static State setCurrentState(EquipmentSlot slot, float opacity, boolean applySettings,
+                                        boolean trimVisible, float trimOpacity, boolean elytra) {
         State previous = CURRENT_STATE.get();
-        CURRENT_STATE.set(new State(slot, opacity, applySettings));
+        CURRENT_STATE.set(new State(slot, opacity, applySettings, trimVisible, trimOpacity, elytra));
         return previous;
     }
 
@@ -61,6 +81,7 @@ public final class ArmorRenderContext {
         }
     }
 
-    public record State(EquipmentSlot slot, float opacity, boolean applySettings) {
+    public record State(EquipmentSlot slot, float opacity, boolean applySettings,
+                        boolean trimVisible, float trimOpacity, boolean elytra) {
     }
 }

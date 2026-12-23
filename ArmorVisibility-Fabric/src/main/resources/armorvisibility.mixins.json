@@ -11,6 +11,11 @@
     "ItemRenderStateLayerMixin",
     "OffhandSpecialItemRendererMixin",
     "ElytraFeatureRendererMixin",
+    "HeadFeatureRendererMixin",
+    "SkullBlockEntityRendererMixin",
+    "RenderLayerAccessor",
+    "RenderSetupAccessor",
+    "RenderSetupTextureSpecAccessor",
     "CapeFeatureRendererMixin",
     "EquipmentRendererMixin",
     "PauseMenuIconMixin"

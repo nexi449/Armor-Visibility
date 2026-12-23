@@ -3,8 +3,7 @@ name: Publish release
 on:
   push:
     tags:
-      - v0.40.1
-      - v0.40.1-quilt
+      - v0.40.2
 
 permissions:
   contents: read
@@ -15,32 +14,220 @@ jobs:
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
+      max-parallel: 6
       matrix:
         include:
+          - project: ArmorVisibility-Fabric
+            java: "21"
+            loader: fabric
+            game-versions: |
+              1.21.1
+              1.21.2
+              1.21.3
+              1.21.4
+              1.21.5
+              1.21.6
+              1.21.7
+              1.21.8
+              1.21.9
+              1.21.10
+              1.21.11
+          - project: ArmorVisibility-Fabric-26.1-26.3
+            java: "25"
+            loader: fabric
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+              26.2
+              26.3
           - project: ArmorVisibility-Fabric-26.4-26.4.1
             java: "25"
             loader: fabric
             game-versions: |
               26.4
               26.4.1
+          - project: ArmorVisibility-Quilt
+            java: "21"
+            loader: quilt
+            game-versions: |
+              1.21.1
+              1.21.2
+              1.21.3
+              1.21.4
+              1.21.5
+              1.21.6
+              1.21.7
+              1.21.8
+              1.21.9
+              1.21.10
+              1.21.11
+          - project: ArmorVisibility-Quilt-26.1-26.3
+            java: "25"
+            loader: quilt
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+              26.2
+              26.3
           - project: ArmorVisibility-Quilt-26.4-26.4.1
             java: "25"
             loader: quilt
             game-versions: |
               26.4
               26.4.1
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.1
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.1"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.3
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.3"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.4
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.4"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.5
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.5"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.6
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.6"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.7
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.7"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.8
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.8"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.9
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.9"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.10
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.10"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/1.21.11
+            os: windows-latest
+            java: "21"
+            loader: forge
+            game-versions: "1.21.11"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/26.1
+            os: windows-latest
+            java: "25"
+            loader: forge
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/26.2
+            os: windows-latest
+            java: "25"
+            loader: forge
+            game-versions: "26.2"
+          - project: ArmorVisibilty-Forge-1.21.1-26.3/26.3
+            os: windows-latest
+            java: "25"
+            loader: forge
+            game-versions: "26.3"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.1
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.1"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.2
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.2"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.3
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.3"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.4
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.4"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.5
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.5"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.6
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.6"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.7
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.7"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.8
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.8"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.9
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.9"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.10
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.10"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.11
+            os: windows-latest
+            java: "21"
+            loader: neoforge
+            game-versions: "1.21.11"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.1
+            os: windows-latest
+            java: "25"
+            loader: neoforge
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.2
+            os: windows-latest
+            java: "25"
+            loader: neoforge
+            game-versions: "26.2"
+          - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.3
+            os: windows-latest
+            java: "25"
+            loader: neoforge
+            game-versions: "26.3"
           - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4
             os: windows-latest
             java: "25"
             loader: neoforge
-            game-versions: |
-              26.4
+            game-versions: "26.4"
           - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1
             os: windows-latest
             java: "25"
             loader: neoforge
-            game-versions: |
-              26.4.1
+            game-versions: "26.4.1"
 
     steps:
       - name: Check publishing configuration
@@ -55,10 +242,8 @@ jobs:
           test -n "$CURSEFORGE_PROJECT_ID" || { echo "::error::Add the CURSEFORGE_PROJECT_ID repository variable."; exit 1; }
 
       - uses: actions/checkout@v4
-        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
 
       - uses: actions/setup-java@v4
-        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -68,33 +253,32 @@ jobs:
       - name: Get release version
         id: release
         shell: bash
-        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         run: |
-          tag=${GITHUB_REF_NAME%-quilt}
-          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
       - name: Build mod (Unix)
-        if: runner.os != 'Windows' && (github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt')
+        if: runner.os != 'Windows'
         working-directory: ${{ matrix.project }}
         run: bash ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Build mod (Windows)
-        if: runner.os == 'Windows' && (github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt')
+        if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ${{ matrix.project }}
         run: .\gradlew.bat --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Publish to Modrinth and CurseForge
-        if: github.ref_name != 'v0.40.1-quilt' || matrix.loader == 'quilt'
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: armorvisibility
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: ${{ matrix.project }}/build/libs/!(*-@(dev|sources|javadoc)).jar
+          files: ${{ matrix.project }}/build/libs/armorvisibility-${{ steps.release.outputs.version }}.jar
+          name: ArmorVisibility ${{ steps.release.outputs.version }}
           version: ${{ steps.release.outputs.version }}
           version-type: release
+          changelog-file: CHANGELOG.md
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.game-versions }}
           environment: client

@@ -2,6 +2,7 @@ package com.example.armorvisibility;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -12,6 +13,7 @@ public final class ArmorIconButton extends Button {
 
     public ArmorIconButton(int x, int y, OnPress onPress) {
         super(x, y, 20, 20, Component.empty(), onPress, DEFAULT_NARRATION);
+        setTooltip(Tooltip.create(Component.translatable("armorvisibility.tooltip.open")));
     }
 
     @Override

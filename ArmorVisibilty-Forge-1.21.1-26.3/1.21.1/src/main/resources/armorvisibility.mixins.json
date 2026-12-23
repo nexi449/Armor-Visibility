@@ -6,6 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ArmorFeatureRendererMixin",
+    "HeadFeatureRendererMixin",
+    "SkullBlockEntityRendererMixin",
     "CapeFeatureRendererMixin",
     "WingsLayerMixin",
     "FirstPersonOffhandRendererMixin",
@@ -13,7 +15,8 @@
     "OffhandItemRendererMixin",
     "RenderTypeCompositeAccessor",
     "RenderTypeCompositeStateAccessor",
-    "RenderStateTextureAccessor"
+    "RenderStateTextureAccessor",
+    "RenderStateShardAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

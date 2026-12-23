@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 public final class ArmorRenderContext {
     private static final ThreadLocal<State> CURRENT_STATE = new ThreadLocal<>();
     private static final ThreadLocal<Float> OFFHAND_OPACITY = new ThreadLocal<>();
+    private static final ThreadLocal<Float> SKULL_OPACITY = new ThreadLocal<>();
 
     private ArmorRenderContext() {
     }
@@ -24,9 +25,29 @@ public final class ArmorRenderContext {
         return state != null && state.applySettings();
     }
 
+    public static boolean shouldShowTrim() {
+        State state = CURRENT_STATE.get();
+        return state == null || state.trimVisible();
+    }
+
+    public static float getTrimOpacity() {
+        State state = CURRENT_STATE.get();
+        return state == null ? 1.0F : state.trimOpacity();
+    }
+
+    public static boolean isElytra() {
+        State state = CURRENT_STATE.get();
+        return state != null && state.elytra();
+    }
+
     public static State setCurrentState(EquipmentSlot slot, float opacity, boolean applySettings) {
+        return setCurrentState(slot, opacity, applySettings, true, 1.0F, false);
+    }
+
+    public static State setCurrentState(EquipmentSlot slot, float opacity, boolean applySettings,
+                                        boolean trimVisible, float trimOpacity, boolean elytra) {
         State previous = CURRENT_STATE.get();
-        CURRENT_STATE.set(new State(slot, opacity, applySettings));
+        CURRENT_STATE.set(new State(slot, opacity, applySettings, trimVisible, trimOpacity, elytra));
         return previous;
     }
 
@@ -61,6 +82,26 @@ public final class ArmorRenderContext {
         }
     }
 
-    public record State(EquipmentSlot slot, float opacity, boolean applySettings) {
+    public static float getSkullOpacity() {
+        Float opacity = SKULL_OPACITY.get();
+        return opacity == null ? 1.0F : opacity;
+    }
+
+    public static Float setSkullOpacity(float opacity) {
+        Float previousOpacity = SKULL_OPACITY.get();
+        SKULL_OPACITY.set(opacity);
+        return previousOpacity;
+    }
+
+    public static void restoreSkullOpacity(Float opacity) {
+        if (opacity == null) {
+            SKULL_OPACITY.remove();
+        } else {
+            SKULL_OPACITY.set(opacity);
+        }
+    }
+
+    public record State(EquipmentSlot slot, float opacity, boolean applySettings,
+                        boolean trimVisible, float trimOpacity, boolean elytra) {
     }
 }

@@ -2,6 +2,7 @@ package com.example.armorvisibility.mixin;
 
 import com.example.armorvisibility.ArmorConfig;
 import com.example.armorvisibility.ArmorRenderContext;
+import com.example.armorvisibility.ArmorVisibilityRenderTypes;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -31,7 +32,7 @@ public abstract class EquipmentLayerRendererMixin {
     private RenderType armorvisibility$useTranslucentArmorLayer(Identifier texture) {
         ArmorRenderContext.ArmorState state = ArmorRenderContext.getArmorState();
         if (state != null && state.applySettings() && state.opacity() < 1.0F) {
-            return RenderTypes.entityTranslucentCull(texture);
+            return ArmorRenderContext.isElytra() ? ArmorVisibilityRenderTypes.translucentArmor(texture) : RenderTypes.entityTranslucentCull(texture);
         }
         return RenderTypes.armorCutoutNoCull(texture);
     }
@@ -48,7 +49,7 @@ public abstract class EquipmentLayerRendererMixin {
     private RenderType armorvisibility$useTranslucentGlintLayer(Identifier texture) {
         ArmorRenderContext.ArmorState state = ArmorRenderContext.getArmorState();
         if (state != null && state.applySettings() && state.opacity() < 1.0F) {
-            return RenderTypes.entityTranslucentCull(texture);
+            return ArmorRenderContext.isElytra() ? ArmorVisibilityRenderTypes.translucentArmor(texture) : RenderTypes.entityTranslucentCull(texture);
         }
         return RenderTypes.armorCutoutNoCullGlint(texture);
     }
@@ -80,6 +81,40 @@ public abstract class EquipmentLayerRendererMixin {
             return color;
         }
         int alpha = Math.round((color >>> 24) * state.opacity());
+        return (color & 0x00FFFFFF) | (alpha << 24);
+    }
+
+
+    @Redirect(
+            method = RENDER_LAYERS,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorTrim(Lnet/minecraft/resources/Identifier;Z)Lnet/minecraft/client/renderer/rendertype/RenderType;"
+            )
+    )
+    private RenderType armorvisibility$useTranslucentTrimLayer(Identifier texture, boolean decal) {
+        if (ArmorRenderContext.shouldApplySettings()
+                && (!ArmorRenderContext.shouldShowTrim() || ArmorRenderContext.getTrimOpacity() < 1.0F)) {
+            return ArmorRenderContext.isElytra() ? ArmorVisibilityRenderTypes.translucentArmor(texture) : RenderTypes.entityTranslucentCull(texture);
+        }
+        return RenderTypes.armorTrim(texture, decal);
+    }
+
+    @ModifyArg(
+            method = RENDER_LAYERS,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/UvMapping;I)V",
+                    ordinal = 1
+            ),
+            index = 6
+    )
+    private int armorvisibility$applyTrimSettings(int color) {
+        if (!ArmorRenderContext.shouldApplySettings()) {
+            return color;
+        }
+        float opacity = ArmorRenderContext.shouldShowTrim() ? ArmorRenderContext.getTrimOpacity() : 0.0F;
+        int alpha = Math.round(((color >>> 24) & 0xFF) * opacity);
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 }

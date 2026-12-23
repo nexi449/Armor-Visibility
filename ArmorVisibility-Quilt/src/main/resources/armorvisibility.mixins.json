@@ -11,6 +11,7 @@
     "ItemRenderStateLayerMixin",
     "OffhandSpecialItemRendererMixin",
     "ElytraFeatureRendererMixin",
+    "SkullVisibilityMixin",
     "CapeFeatureRendererMixin",
     "PauseMenuIconMixin"
   ],

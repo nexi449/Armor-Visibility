@@ -73,9 +73,6 @@ public abstract class ArmorFeatureRendererMixin {
         }
 
         if (stack.is(Items.ELYTRA)) {
-            if (!ArmorConfig.INSTANCE.shouldKeepElytraVisible()) {
-                ci.cancel();
-            }
             return;
         }
 
@@ -84,7 +81,9 @@ public abstract class ArmorFeatureRendererMixin {
         }
 
         armorvisibility$piecePreviousState = ArmorRenderContext.setCurrentState(
-                slot, ArmorConfig.INSTANCE.getArmorOpacity(slot), true);
+                slot, ArmorConfig.INSTANCE.getArmorOpacity(slot), true,
+                ArmorConfig.INSTANCE.shouldShowTrim(slot),
+                ArmorConfig.INSTANCE.getTrimOpacity(slot), false);
 
         if (!ArmorConfig.INSTANCE.isArmorVisible()
                 || ArmorConfig.INSTANCE.isArmorPartHidden(slot)) {

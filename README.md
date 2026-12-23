@@ -25,19 +25,21 @@ ArmorVisibility gives you control over which armor pieces are visible.
 - Control the visibility of your own armor.
 - Control the visibility of other players' armor.
 - Toggle helmet, chestplate, leggings and boots individually.
+- Configure trim visibility and opacity separately.
+- Save and apply armor visibility presets.
 - Keep armor protection and enchantments active.
 
 ---
 
 ## Compatibility
 
-ArmorVisibility supports Fabric, Quilt, Forge and NeoForge.
+ArmorVisibility supports Fabric, Quilt, Forge and NeoForge for their supported Minecraft versions from 1.21.1 through 1.21.11 and 26.1 through 26.4.1.
 
 ---
 
 ## Publishing new versions
 
-The automated publishing workflow runs when the `v0.40.1` tag is pushed and publishes Fabric, Quilt, and NeoForge builds for Minecraft 26.4 and 26.4.1 to Modrinth and CurseForge. The `v0.40.1-quilt` tag publishes only the Quilt build, so the existing Fabric and NeoForge files are not uploaded again. This README is not included in uploads.
+The automated publishing workflow runs when the `v0.40.2` tag is pushed. It builds and publishes all supported Fabric, Quilt, Forge, and NeoForge loader/version artifacts to Modrinth and CurseForge with the matching loader and Minecraft version tags. Release notes are read from [`CHANGELOG.md`](./CHANGELOG.md).
 
 Official Forge builds are not available for Minecraft 26.x, so those versions use NeoForge.
 

@@ -25,6 +25,8 @@ import java.util.function.Consumer;
 
 @Environment(EnvType.CLIENT)
 public class ConfigScreen extends Screen {
+    private static final net.minecraft.resources.Identifier NO_PRESET_ICON = net.minecraft.resources.Identifier.fromNamespaceAndPath("armorvisibility", "textures/gui/nopreset.png");
+    private static final net.minecraft.resources.Identifier PRESET_SET_ICON = net.minecraft.resources.Identifier.fromNamespaceAndPath("armorvisibility", "textures/gui/presetset.png");
     private final Screen parent;
 
     private int settingsX;
@@ -32,13 +34,14 @@ public class ConfigScreen extends Screen {
     private int contentWidth;
     private int previewX;
     private int previewWidth;
+    private int presetHeadingY;
     private int startY;
     private float layoutScale = 1.0F;
     private int controlHeight = 20;
     private int presetHeight = 30;
     private int presetY;
     private boolean showPreview;
-
+    private boolean presetsBesidePreview;
     public ConfigScreen(Screen parent) {
         super(Component.translatable("armorvisibility.screen.title"));
         this.parent = parent;
@@ -55,45 +58,71 @@ public class ConfigScreen extends Screen {
         settingsX = (width - contentWidth) / 2;
         previewX = settingsX + settingsWidth + 12;
         previewWidth = showPreview ? contentWidth - settingsWidth - 12 : 0;
-        startY = Math.max(36, (height - 350) / 2);
-        layoutScale = Math.min(1.0F, Math.max(0.1F,
-                (height - 28.0F - 6.0F - startY - 30.0F) / 245.0F));
-        controlHeight = Math.max(8, Math.round(20 * layoutScale));
-        presetHeight = Math.max(26, Math.round(30 * layoutScale));
+        startY = Math.max(36, (height - 386) / 2);
+        layoutScale = 1.0F;
+        controlHeight = 20;
+        presetHeight = 30;
 
         int toggleGap = 4;
         int toggleWidth = (settingsWidth - toggleGap) / 2;
         addToggleButton("armorvisibility.setting.cape", ArmorConfig.INSTANCE::shouldKeepCapeVisible,
-                ArmorConfig.INSTANCE::setKeepCapeVisible, settingsX, startY, toggleWidth);
-        addToggleButton("armorvisibility.setting.elytra", ArmorConfig.INSTANCE::shouldKeepElytraVisible,
-                ArmorConfig.INSTANCE::setKeepElytraVisible,
-                settingsX + toggleWidth + toggleGap, startY, toggleWidth);
+                ArmorConfig.INSTANCE::setKeepCapeVisible, "armorvisibility.tooltip.cape", settingsX, startY, toggleWidth);
+        addForceElytraToggle(settingsX + toggleWidth + toggleGap, startY, toggleWidth);
 
         addToggleButton("armorvisibility.setting.global_armor", ArmorConfig.INSTANCE::isArmorVisible,
-                ArmorConfig.INSTANCE::setArmorVisible, settingsX, layoutY(24), toggleWidth);
+                ArmorConfig.INSTANCE::setArmorVisible, "armorvisibility.tooltip.global_armor", settingsX, layoutY(24), toggleWidth);
         addToggleButton("armorvisibility.setting.player_only", ArmorConfig.INSTANCE::isPlayerOnly,
-                ArmorConfig.INSTANCE::setPlayerOnly,
+                ArmorConfig.INSTANCE::setPlayerOnly, "armorvisibility.tooltip.player_only",
                 settingsX + toggleWidth + toggleGap, layoutY(24), toggleWidth);
 
         addArmorControls("armorvisibility.setting.helmet", ArmorConfig.ArmorPart.HELMET, layoutY(48));
-        addArmorControls("armorvisibility.setting.chestplate", ArmorConfig.ArmorPart.CHESTPLATE, layoutY(74));
-        addArmorControls("armorvisibility.setting.leggings", ArmorConfig.ArmorPart.LEGGINGS, layoutY(100));
-        addArmorControls("armorvisibility.setting.boots", ArmorConfig.ArmorPart.BOOTS, layoutY(126));
+        addToggleButton("armorvisibility.setting.affect_skulls", ArmorConfig.INSTANCE::shouldAffectSkulls,
+                ArmorConfig.INSTANCE::setAffectSkulls, "armorvisibility.tooltip.affect_skulls", settingsX, layoutY(72), settingsWidth);
+        addArmorControls("armorvisibility.setting.chestplate", ArmorConfig.ArmorPart.CHESTPLATE, layoutY(96));
+        addOpacitySlider("armorvisibility.setting.elytra", ArmorConfig.INSTANCE.getElytraOpacity(),
+                ArmorConfig.INSTANCE::setElytraOpacity, settingsWidth, layoutY(120));
+        addArmorControls("armorvisibility.setting.leggings", ArmorConfig.ArmorPart.LEGGINGS, layoutY(144));
+        addArmorControls("armorvisibility.setting.boots", ArmorConfig.ArmorPart.BOOTS, layoutY(168));
 
         addOpacitySlider("armorvisibility.setting.offhand", ArmorConfig.INSTANCE.getOffhandOpacity(),
-                ArmorConfig.INSTANCE::setOffhandOpacity, settingsWidth, layoutY(152));
+                ArmorConfig.INSTANCE::setOffhandOpacity, settingsWidth, layoutY(192));
         addToggleButton("armorvisibility.setting.apply_to_others", ArmorConfig.INSTANCE::shouldHideForOtherPlayers,
-                ArmorConfig.INSTANCE::setHideForOtherPlayers, settingsX, layoutY(178), settingsWidth);
-
-        presetY = layoutY(245);
-        addPresets();
+                ArmorConfig.INSTANCE::setHideForOtherPlayers, "armorvisibility.tooltip.apply_to_others",
+                settingsX, layoutY(216), Math.max(1, settingsWidth - Math.min(88, settingsWidth / 3) - 4));
+        addTrimsButton(settingsX + Math.max(1, settingsWidth - Math.min(88, settingsWidth / 3)), layoutY(216),
+                Math.min(88, Math.max(1, settingsWidth / 3)));
+        int panelBottom = previewPanelBottom();
+        presetsBesidePreview = showPreview && previewWidth >= 80 && panelBottom - startY >= 120;
+        if (presetsBesidePreview) {
+            presetHeadingY = startY + 8;
+            addPresetsBesidePreview();
+        } else {
+            int presetsY = Math.max(0, Math.min(layoutY(280), height - 64));
+            presetHeadingY = presetsY - 12;
+            addPresets(presetsY);
+        }
 
         int doneWidth = Math.min(200, Math.max(0, width - 32));
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"),
+        Button done = Button.builder(Component.translatable("gui.done"),
                         button -> ArmorClient.showScreen(Minecraft.getInstance(), parent))
-                .bounds((width - doneWidth) / 2, height - 28, doneWidth, 20).build());
+                .bounds((width - doneWidth) / 2, height - 28, doneWidth, 20).build();
+        done.setTooltip(Tooltip.create(Component.translatable("armorvisibility.tooltip.done")));
+        addRenderableWidget(done);
     }
 
+    private void addPresetsBesidePreview() {
+        int size = 16;
+        int gap = 2;
+        int x = previewX + 6;
+        int y = startY + 8;
+        for (int index = 0; index < 5; index++) {
+            addRenderableWidget(new PresetButton(index, x, y + index * (size + gap), size, size));
+        }
+    }
+
+    private int previewPanelBottom() {
+        return Math.min(height - 38, startY + Math.min(220, previewWidth + 24));
+    }
     private String localizePresetDescription(String details) {
         return details
                 .replace("Empty preset", Component.translatable("armorvisibility.preset.empty").getString())
@@ -105,8 +134,10 @@ public class ConfigScreen extends Screen {
                 .replace("Leggings", Component.translatable("armorvisibility.preset.leggings").getString())
                 .replace("Boots", Component.translatable("armorvisibility.preset.boots").getString())
                 .replace("Glint", Component.translatable("armorvisibility.preset.glint").getString())
+                .replace("trim", Component.translatable("armorvisibility.preset.trim").getString())
                 .replace("Offhand", Component.translatable("armorvisibility.preset.offhand").getString())
                 .replace("Cape", Component.translatable("armorvisibility.preset.cape").getString())
+                .replace("Force Elytra while gliding", Component.translatable("armorvisibility.preset.force_elytra").getString())
                 .replace("Elytra", Component.translatable("armorvisibility.preset.elytra").getString())
                 .replace("Player only", Component.translatable("armorvisibility.preset.player_only").getString())
                 .replace("Others", Component.translatable("armorvisibility.preset.others").getString())
@@ -127,12 +158,15 @@ public class ConfigScreen extends Screen {
                 opacity -> ArmorConfig.INSTANCE.setArmorOpacity(part.getSlot(), opacity),
                 sliderWidth, y);
 
-        addRenderableWidget(Button.builder(glintText(part.getSlot()), button -> {
+        Button glint = Button.builder(glintText(part.getSlot()), button -> {
             EquipmentSlot slot = part.getSlot();
             ArmorConfig.INSTANCE.setShowGlint(slot,
                     !ArmorConfig.INSTANCE.shouldShowGlint(slot));
             rebuildWidgets();
-        }).bounds(settingsX + sliderWidth + gap, y, glintWidth, controlHeight).build());
+        }).bounds(settingsX + sliderWidth + gap, y, glintWidth, controlHeight).build();
+        glint.setTooltip(Tooltip.create(Component.translatable("armorvisibility.tooltip.glint",
+                Component.translatable(label))));
+        addRenderableWidget(glint);
     }
 
     private void addOpacitySlider(String label, float opacity, Consumer<Float> setter, int sliderWidth, int y) {
@@ -140,11 +174,41 @@ public class ConfigScreen extends Screen {
     }
 
     private void addToggleButton(String label, BooleanSupplier state, Consumer<Boolean> setter,
-                                 int x, int y, int buttonWidth) {
-        addRenderableWidget(Button.builder(toggleText(label, state.getAsBoolean()), button -> {
+                                 String tooltipKey, int x, int y, int buttonWidth) {
+        Button button = Button.builder(toggleText(label, state.getAsBoolean()), clicked -> {
             setter.accept(!state.getAsBoolean());
             rebuildWidgets();
-        }).bounds(x, y, buttonWidth, controlHeight).build());
+        }).bounds(x, y, buttonWidth, controlHeight).build();
+        button.setTooltip(Tooltip.create(Component.translatable(tooltipKey)));
+        button.setTooltipDelay(Duration.ofMillis(250));
+        addRenderableWidget(button);
+    }
+
+    private void addForceElytraToggle(int x, int y, int buttonWidth) {
+        Button button = Button.builder(forceElytraText(), clicked -> {
+            ArmorConfig.INSTANCE.setForceElytraVisibleWhileGliding(
+                    !ArmorConfig.INSTANCE.shouldForceElytraVisibleWhileGliding());
+            rebuildWidgets();
+        }).bounds(x, y, buttonWidth, controlHeight).build();
+        boolean enabled = ArmorConfig.INSTANCE.shouldForceElytraVisibleWhileGliding();
+        button.setTooltip(Tooltip.create(Component.translatable(enabled
+                ? "armorvisibility.tooltip.force_elytra.enabled"
+                : "armorvisibility.tooltip.force_elytra.disabled")));
+        button.setTooltipDelay(Duration.ofMillis(250));
+        addRenderableWidget(button);
+    }
+
+    private Component forceElytraText() {
+        return toggleText("armorvisibility.setting.force_elytra",
+                ArmorConfig.INSTANCE.shouldForceElytraVisibleWhileGliding());
+    }
+
+    private void addTrimsButton(int x, int y, int buttonWidth) {
+        Button button = Button.builder(Component.translatable("armorvisibility.trims.open"),
+                clicked -> ArmorClient.showScreen(Minecraft.getInstance(), new TrimSettingsScreen(this)))
+                .bounds(x, y, buttonWidth, controlHeight).build();
+        button.setTooltip(Tooltip.create(Component.translatable("armorvisibility.tooltip.trims.open")));
+        addRenderableWidget(button);
     }
 
     private Component toggleText(String label, boolean enabled) {
@@ -155,24 +219,26 @@ public class ConfigScreen extends Screen {
         return Component.translatable("armorvisibility.setting.glint", Component.translatable(ArmorConfig.INSTANCE.shouldShowGlint(slot) ? "armorvisibility.state.on" : "armorvisibility.state.off"));
     }
 
-    private void addPresets() {
+    private void addPresets(int y) {
         int gap = 3;
         int cardWidth = Math.max(1, (contentWidth - gap * 4) / 5);
         for (int index = 0; index < 5; index++) {
             int x = settingsX + index * (cardWidth + gap);
-            addRenderableWidget(new PresetButton(index, x, presetY, cardWidth, presetHeight));
+            addRenderableWidget(new PresetButton(index, x, y, cardWidth, presetHeight));
         }
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        renderArmorPreview(context, mouseX, mouseY, delta);
         super.extractRenderState(context, mouseX, mouseY, delta);
         context.centeredText(font, title, width / 2, 18, 0xFFFFFF);
-        context.text(font, Component.translatable("armorvisibility.presets.title"), settingsX, layoutY(204), 0xFFFFFF);
-        Component instructions = Component.translatable("armorvisibility.presets.instructions");
-        context.text(font, instructions, settingsX + contentWidth - font.width(instructions),
-                layoutY(204), 0xFFB8B8B8);
+        if (!presetsBesidePreview) {
+            context.text(font, Component.translatable("armorvisibility.presets.title"), settingsX, presetHeadingY, 0xFFFFFF);
+        }
+    }
 
+    private void renderArmorPreview(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         if (!showPreview || Minecraft.getInstance().player == null || previewWidth < 80) {
             return;
         }
@@ -253,24 +319,20 @@ public class ConfigScreen extends Screen {
         protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY,
                                                 float delta) {
             boolean populated = ArmorConfig.INSTANCE.hasPreset(index);
-            int background = !active ? 0xFF3F3F3F : isHovered() ? 0xFF707070 : 0xFF555555;
-            int highlight = !active ? 0xFF686868 : 0xFFAAAAAA;
-            int shadow = !active ? 0xFF202020 : 0xFF373737;
+            net.minecraft.resources.Identifier buttonTexture = !active
+                    ? net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "widget/button_disabled")
+                    : isHovered() || isFocused()
+                            ? net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "widget/button_highlighted")
+                            : net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "widget/button");
 
-            context.fill(getX(), getY(), getRight(), getBottom(), 0xFF000000);
-            context.fill(getX() + 1, getY() + 1, getRight() - 1, getBottom() - 1, background);
-            context.fill(getX() + 1, getY() + 1, getRight() - 1, getY() + 2, highlight);
-            context.fill(getX() + 1, getY() + 1, getX() + 2, getBottom() - 1, highlight);
-            context.fill(getX() + 1, getBottom() - 2, getRight() - 1, getBottom() - 1, shadow);
-            context.fill(getRight() - 2, getY() + 1, getRight() - 1, getBottom() - 1, shadow);
-
-            context.centeredText(font, getMessage(), getX() + getWidth() / 2,
-                    getY() + (getHeight() - 18) / 2, 0xFFFFFFFF);
-            context.centeredText(font, (getWidth() < 54 ? Component.empty() : Component.translatable(
-                    populated ? "armorvisibility.preset.saved" : "armorvisibility.preset.save")),
-                    getX() + getWidth() / 2, getY() + (getHeight() - 18) / 2 + 11, 0xFFDDDDDD);
+            context.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, buttonTexture, getX(), getY(), getWidth(), getHeight());
+            net.minecraft.resources.Identifier icon = populated ? PRESET_SET_ICON : NO_PRESET_ICON;
+            int iconSize = Math.max(1, Math.min(16, Math.min(getWidth(), getHeight())));
+            int iconX = getX() + (getWidth() - iconSize) / 2;
+            int iconY = getY() + (getHeight() - iconSize) / 2;
+            context.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, 0, 0, iconSize, iconSize, 16, 16);
             handleCursor(context);
-}
+        }
 
         @Override
         public void updateWidgetNarration(NarrationElementOutput output) {
@@ -288,6 +350,10 @@ public class ConfigScreen extends Screen {
             this.label = label;
             this.setter = setter;
             updateMessage();
+            setTooltip(Tooltip.create(Component.translatable(label.equals("armorvisibility.setting.elytra")
+                    ? "armorvisibility.tooltip.elytra_opacity" : "armorvisibility.tooltip.opacity",
+                    Component.translatable(label))));
+            setTooltipDelay(Duration.ofMillis(250));
         }
 
         @Override

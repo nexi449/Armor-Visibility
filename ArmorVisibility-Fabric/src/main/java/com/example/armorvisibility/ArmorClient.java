@@ -1,6 +1,7 @@
 package com.example.armorvisibility;
 
 import com.example.armorvisibility.compat.ConfigScreen;
+import com.example.armorvisibility.compat.IrisCompat;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
@@ -19,6 +20,7 @@ public class ArmorClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ArmorConfig.INSTANCE.load();
+        IrisCompat.registerPipelines();
 
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof GameMenuScreen) {

@@ -15,7 +15,10 @@
     "BannerRendererMixin",
     "OffhandSpecialModelRendererMixin",
     "CapeFeatureRendererMixin",
-    "WingsLayerMixin"
+    "WingsLayerMixin",
+    "RenderTypeCompositeAccessor",
+    "RenderTypeCompositeStateAccessor",
+    "RenderStateTextureAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -55,13 +55,23 @@ public final class ArmorConfig {
         Float chestplateOpacity = 1.0F;
         Float leggingsOpacity = 1.0F;
         Float bootsOpacity = 1.0F;
+        Float elytraOpacity = 1.0F;
         Float offhandOpacity = 1.0F;
         boolean helmetGlint = true;
         boolean chestplateGlint = true;
         boolean leggingsGlint = true;
         boolean bootsGlint = true;
+        boolean helmetTrimVisible = true;
+        boolean chestplateTrimVisible = true;
+        boolean leggingsTrimVisible = true;
+        boolean bootsTrimVisible = true;
+        Float helmetTrimOpacity = 1.0F;
+        Float chestplateTrimOpacity = 1.0F;
+        Float leggingsTrimOpacity = 1.0F;
+        Float bootsTrimOpacity = 1.0F;
         boolean hideForOtherPlayers = false;
-        boolean keepElytraVisible = true;
+        boolean forceElytraVisibleWhileGliding = false;
+        boolean affectSkulls = true;
         boolean keepCapeVisible = true;
         boolean playerOnly = false;
         Preset[] presets = new Preset[5];
@@ -77,13 +87,23 @@ public final class ArmorConfig {
         Float chestplateOpacity;
         Float leggingsOpacity;
         Float bootsOpacity;
+        Float elytraOpacity = 1.0F;
         Float offhandOpacity;
         boolean helmetGlint;
         boolean chestplateGlint;
         boolean leggingsGlint;
         boolean bootsGlint;
+        boolean helmetTrimVisible = true;
+        boolean chestplateTrimVisible = true;
+        boolean leggingsTrimVisible = true;
+        boolean bootsTrimVisible = true;
+        Float helmetTrimOpacity = 1.0F;
+        Float chestplateTrimOpacity = 1.0F;
+        Float leggingsTrimOpacity = 1.0F;
+        Float bootsTrimOpacity = 1.0F;
         boolean hideForOtherPlayers;
-        boolean keepElytraVisible;
+        boolean forceElytraVisibleWhileGliding;
+        boolean affectSkulls = true;
         boolean keepCapeVisible;
         boolean playerOnly;
     }
@@ -166,12 +186,29 @@ public final class ArmorConfig {
         save();
     }
 
-    public synchronized boolean shouldKeepElytraVisible() {
-        return data.keepElytraVisible;
+    public synchronized boolean shouldForceElytraVisibleWhileGliding() {
+        return data.forceElytraVisibleWhileGliding;
     }
 
-    public synchronized void setKeepElytraVisible(boolean keepElytraVisible) {
-        data.keepElytraVisible = keepElytraVisible;
+    public synchronized void setForceElytraVisibleWhileGliding(boolean forceElytraVisibleWhileGliding) {
+        data.forceElytraVisibleWhileGliding = forceElytraVisibleWhileGliding;
+        save();
+    }
+
+    public synchronized float getElytraOpacity() {
+        return clampOpacity(data.elytraOpacity);
+    }
+
+    public synchronized void setElytraOpacity(float opacity) {
+        data.elytraOpacity = clampOpacity(opacity);
+    }
+
+    public synchronized boolean shouldAffectSkulls() {
+        return data.affectSkulls;
+    }
+
+    public synchronized void setAffectSkulls(boolean affectSkulls) {
+        data.affectSkulls = affectSkulls;
         save();
     }
 
@@ -285,6 +322,50 @@ public final class ArmorConfig {
         save();
     }
 
+    public synchronized boolean shouldShowTrim(EquipmentSlot slot) {
+        return switch (slot) {
+            case HEAD -> data.helmetTrimVisible;
+            case CHEST -> data.chestplateTrimVisible;
+            case LEGS -> data.leggingsTrimVisible;
+            case FEET -> data.bootsTrimVisible;
+            default -> true;
+        };
+    }
+
+    public synchronized void setShowTrim(EquipmentSlot slot, boolean showTrim) {
+        switch (slot) {
+            case HEAD -> data.helmetTrimVisible = showTrim;
+            case CHEST -> data.chestplateTrimVisible = showTrim;
+            case LEGS -> data.leggingsTrimVisible = showTrim;
+            case FEET -> data.bootsTrimVisible = showTrim;
+            default -> {
+                return;
+            }
+        }
+    }
+
+    public synchronized float getTrimOpacity(EquipmentSlot slot) {
+        return switch (slot) {
+            case HEAD -> clampOpacity(data.helmetTrimOpacity);
+            case CHEST -> clampOpacity(data.chestplateTrimOpacity);
+            case LEGS -> clampOpacity(data.leggingsTrimOpacity);
+            case FEET -> clampOpacity(data.bootsTrimOpacity);
+            default -> 1.0F;
+        };
+    }
+
+    public synchronized void setTrimOpacity(EquipmentSlot slot, float opacity) {
+        float clampedOpacity = clampOpacity(opacity);
+        switch (slot) {
+            case HEAD -> data.helmetTrimOpacity = clampedOpacity;
+            case CHEST -> data.chestplateTrimOpacity = clampedOpacity;
+            case LEGS -> data.leggingsTrimOpacity = clampedOpacity;
+            case FEET -> data.bootsTrimOpacity = clampedOpacity;
+            default -> {
+            }
+        }
+    }
+
     public synchronized boolean hasPreset(int index) {
         checkPresetIndex(index);
         return data.presets[index] != null;
@@ -302,13 +383,23 @@ public final class ArmorConfig {
         preset.chestplateOpacity = clampOpacity(data.chestplateOpacity);
         preset.leggingsOpacity = clampOpacity(data.leggingsOpacity);
         preset.bootsOpacity = clampOpacity(data.bootsOpacity);
+        preset.elytraOpacity = clampOpacity(data.elytraOpacity);
         preset.offhandOpacity = clampOpacity(data.offhandOpacity);
         preset.helmetGlint = data.helmetGlint;
         preset.chestplateGlint = data.chestplateGlint;
         preset.leggingsGlint = data.leggingsGlint;
         preset.bootsGlint = data.bootsGlint;
+        preset.helmetTrimVisible = data.helmetTrimVisible;
+        preset.chestplateTrimVisible = data.chestplateTrimVisible;
+        preset.leggingsTrimVisible = data.leggingsTrimVisible;
+        preset.bootsTrimVisible = data.bootsTrimVisible;
+        preset.helmetTrimOpacity = clampOpacity(data.helmetTrimOpacity);
+        preset.chestplateTrimOpacity = clampOpacity(data.chestplateTrimOpacity);
+        preset.leggingsTrimOpacity = clampOpacity(data.leggingsTrimOpacity);
+        preset.bootsTrimOpacity = clampOpacity(data.bootsTrimOpacity);
         preset.hideForOtherPlayers = data.hideForOtherPlayers;
-        preset.keepElytraVisible = data.keepElytraVisible;
+        preset.forceElytraVisibleWhileGliding = data.forceElytraVisibleWhileGliding;
+        preset.affectSkulls = data.affectSkulls;
         preset.keepCapeVisible = data.keepCapeVisible;
         preset.playerOnly = data.playerOnly;
         data.presets[index] = preset;
@@ -331,13 +422,23 @@ public final class ArmorConfig {
         data.chestplateOpacity = clampOpacity(preset.chestplateOpacity);
         data.leggingsOpacity = clampOpacity(preset.leggingsOpacity);
         data.bootsOpacity = clampOpacity(preset.bootsOpacity);
+        data.elytraOpacity = clampOpacity(preset.elytraOpacity);
         data.offhandOpacity = clampOpacity(preset.offhandOpacity);
         data.helmetGlint = preset.helmetGlint;
         data.chestplateGlint = preset.chestplateGlint;
         data.leggingsGlint = preset.leggingsGlint;
         data.bootsGlint = preset.bootsGlint;
+        data.helmetTrimVisible = preset.helmetTrimVisible;
+        data.chestplateTrimVisible = preset.chestplateTrimVisible;
+        data.leggingsTrimVisible = preset.leggingsTrimVisible;
+        data.bootsTrimVisible = preset.bootsTrimVisible;
+        data.helmetTrimOpacity = clampOpacity(preset.helmetTrimOpacity);
+        data.chestplateTrimOpacity = clampOpacity(preset.chestplateTrimOpacity);
+        data.leggingsTrimOpacity = clampOpacity(preset.leggingsTrimOpacity);
+        data.bootsTrimOpacity = clampOpacity(preset.bootsTrimOpacity);
         data.hideForOtherPlayers = preset.hideForOtherPlayers;
-        data.keepElytraVisible = preset.keepElytraVisible;
+        data.forceElytraVisibleWhileGliding = preset.forceElytraVisibleWhileGliding;
+        data.affectSkulls = preset.affectSkulls;
         data.keepCapeVisible = preset.keepCapeVisible;
         data.playerOnly = preset.playerOnly;
         save();
@@ -366,8 +467,14 @@ public final class ArmorConfig {
                 + "\nBoots: " + percentage(preset.hideBoots ? 0.0F : preset.bootsOpacity)
                 + " | Glint: " + onOff(preset.bootsGlint)
                 + "\nOffhand: " + percentage(preset.offhandOpacity)
+                + "\nHelmet trim: " + trimStatus(preset.helmetTrimVisible, preset.helmetTrimOpacity)
+                + " | Chestplate trim: " + trimStatus(preset.chestplateTrimVisible, preset.chestplateTrimOpacity)
+                + "\nLeggings trim: " + trimStatus(preset.leggingsTrimVisible, preset.leggingsTrimOpacity)
+                + " | Boots trim: " + trimStatus(preset.bootsTrimVisible, preset.bootsTrimOpacity)
                 + "\nCape: " + onOff(preset.keepCapeVisible)
-                + " | Elytra: " + onOff(preset.keepElytraVisible)
+                + " | Force Elytra while gliding: " + onOff(preset.forceElytraVisibleWhileGliding)
+                + "\nElytra: " + percentage(preset.elytraOpacity)
+                + "\nAffect skulls: " + onOff(preset.affectSkulls)
                 + "\nPlayer only: " + onOff(preset.playerOnly)
                 + " | Others: " + onOff(preset.hideForOtherPlayers)
                 + "\nRight-click to delete";
@@ -385,6 +492,10 @@ public final class ArmorConfig {
 
     private static String percentage(Float value) {
         return Math.round(clampOpacity(value) * 100.0F) + "%";
+    }
+
+    private static String trimStatus(boolean visible, Float opacity) {
+        return visible ? percentage(opacity) : "OFF";
     }
 
     private static float clampOpacity(Float opacity) {

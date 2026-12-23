@@ -14,7 +14,12 @@
     "OffhandTridentRendererMixin",
     "OffhandShieldPatternMixin",
     "ElytraFeatureRendererMixin",
-    "CapeFeatureRendererMixin"
+    "CapeFeatureRendererMixin",
+    "SkullVisibilityMixin",
+    "SkullBlockRendererMixin",
+    "RenderTypeAccessor",
+    "RenderSetupAccessor",
+    "RenderSetupTextureBindingAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -29,7 +29,6 @@ public abstract class ArmorFeatureRendererMixin {
                                                     HumanoidRenderState state, CallbackInfo ci) {
         if (slot == null) return;
         if (stack.is(Items.ELYTRA)) {
-            if (!ArmorConfig.INSTANCE.shouldKeepElytraVisible()) ci.cancel();
             return;
         }
         if (ArmorConfig.INSTANCE.isPlayerOnly() && (Minecraft.getInstance().player == null
@@ -68,16 +67,22 @@ public abstract class ArmorFeatureRendererMixin {
             int originalLight,
             HumanoidRenderState state
     ) {
-        boolean appliesSettings = !(ArmorConfig.INSTANCE.isPlayerOnly()
+        boolean elytra = armorStack.is(Items.ELYTRA);
+        boolean appliesSettings = (!elytra || ArmorConfig.INSTANCE.isArmorVisible())
+                && !(ArmorConfig.INSTANCE.isPlayerOnly()
                 && (Minecraft.getInstance().player == null
                 || state.entityType != Minecraft.getInstance().player.getType()))
                 && (!isOtherPlayer(state) || ArmorConfig.INSTANCE.shouldHideForOtherPlayers());
-        ArmorRenderContext.ArmorState previous =
-                ArmorRenderContext.setArmorState(
-                        slot,
-                        appliesSettings ? ArmorConfig.INSTANCE.getArmorOpacity(slot) : 1.0F,
-                        appliesSettings
-                );
+        float opacity = appliesSettings
+                ? (elytra ? ArmorConfig.INSTANCE.getElytraOpacity() : ArmorConfig.INSTANCE.getArmorOpacity(slot))
+                : 1.0F;
+        if (elytra && state.isFallFlying && ArmorConfig.INSTANCE.shouldForceElytraVisibleWhileGliding()) {
+            opacity = 1.0F;
+        }
+        boolean trimVisible = !appliesSettings || elytra || ArmorConfig.INSTANCE.shouldShowTrim(slot);
+        float trimOpacity = appliesSettings && !elytra ? ArmorConfig.INSTANCE.getTrimOpacity(slot) : 1.0F;
+        ArmorRenderContext.ArmorState previous = ArmorRenderContext.setArmorState(
+                slot, opacity, appliesSettings, trimVisible, trimOpacity, elytra);
         try {
             renderer.renderLayers(layerType, equipmentAsset, model, modelState, armorStack,
                     poseStack, collector, light, outlineColor);

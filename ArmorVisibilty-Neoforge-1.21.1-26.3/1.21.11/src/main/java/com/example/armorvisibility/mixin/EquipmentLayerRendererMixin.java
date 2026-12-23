@@ -2,16 +2,20 @@ package com.example.armorvisibility.mixin;
 
 import com.example.armorvisibility.ArmorConfig;
 import com.example.armorvisibility.ArmorRenderContext;
+import com.example.armorvisibility.ArmorVisibilityRenderTypes;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(EquipmentLayerRenderer.class)
 public abstract class EquipmentLayerRendererMixin {
@@ -34,7 +38,7 @@ public abstract class EquipmentLayerRendererMixin {
     private RenderType armorvisibility$useTranslucentLayer(Identifier texture) {
         if (ArmorRenderContext.getCurrentSlot() != null
                 && ArmorRenderContext.getCurrentOpacity() < 1.0F) {
-            return RenderTypes.armorTranslucent(texture);
+            return ArmorRenderContext.isElytra() ? ArmorVisibilityRenderTypes.translucentArmor(texture) : RenderTypes.armorTranslucent(texture);
         }
         return RenderTypes.armorCutoutNoCull(texture);
     }
@@ -73,5 +77,31 @@ public abstract class EquipmentLayerRendererMixin {
 
         int alpha = Math.round((color >>> 24) * ArmorRenderContext.getCurrentOpacity());
         return (color & 0x00FFFFFF) | (alpha << 24);
+    }
+
+    @ModifyArgs(
+            method = RENDER_LAYERS_METHOD,
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;"
+                            + "submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;"
+                            + "Lcom/mojang/blaze3d/vertex/PoseStack;"
+                            + "Lnet/minecraft/client/renderer/rendertype/RenderType;IIILnet/minecraft/client/renderer/texture/TextureAtlasSprite;"
+                            + "ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+                    ordinal = 2
+            )
+    )
+    private void armorvisibility$applyTrimSettings(Args args) {
+        if (ArmorRenderContext.getCurrentSlot() == null || !ArmorRenderContext.shouldApplySettings()) {
+            return;
+        }
+
+        float opacity = ArmorRenderContext.shouldShowTrim()
+                ? ArmorRenderContext.getTrimOpacity() : 0.0F;
+        TextureAtlasSprite sprite = args.get(7);
+        args.set(3, ArmorRenderContext.isElytra() ? ArmorVisibilityRenderTypes.translucentArmor(sprite.atlasLocation()) : RenderTypes.armorTranslucent(sprite.atlasLocation()));
+        int color = args.get(6);
+        int alpha = Math.round(((color >>> 24) & 0xFF) * opacity);
+        args.set(6, (color & 0x00FFFFFF) | (alpha << 24));
     }
 }

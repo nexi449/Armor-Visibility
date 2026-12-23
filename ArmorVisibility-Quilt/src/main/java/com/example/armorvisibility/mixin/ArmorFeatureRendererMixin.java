@@ -39,6 +39,10 @@ public abstract class ArmorFeatureRendererMixin {
             return;
         }
 
+        if (stack.isOf(net.minecraft.item.Items.ELYTRA)) {
+            return;
+        }
+
         if (ArmorConfig.INSTANCE.isPlayerOnly() && state.entityType != EntityType.PLAYER) {
             return;
         }
@@ -82,11 +86,17 @@ public abstract class ArmorFeatureRendererMixin {
             int armorLight,
             BipedEntityRenderState state
     ) {
-        boolean appliesSettings = !(ArmorConfig.INSTANCE.isPlayerOnly() && state.entityType != EntityType.PLAYER)
+        boolean isElytra = armorStack.isOf(net.minecraft.item.Items.ELYTRA);
+        boolean appliesSettings = ArmorConfig.INSTANCE.isArmorVisible()
+                && !(ArmorConfig.INSTANCE.isPlayerOnly() && state.entityType != EntityType.PLAYER)
                 && (!isOtherPlayer(state) || ArmorConfig.INSTANCE.shouldHideForOtherPlayers());
-        float opacity = appliesSettings ? ArmorConfig.INSTANCE.getArmorOpacity(slot) : 1.0F;
+        float opacity = !appliesSettings ? 1.0F : isElytra
+                ? ArmorConfig.INSTANCE.getElytraOpacity() : ArmorConfig.INSTANCE.getArmorOpacity(slot);
+        if (isElytra && state.isGliding && ArmorConfig.INSTANCE.shouldForceElytraVisibleWhileGliding()) opacity = 1.0F;
+        boolean trimVisible = !appliesSettings || ArmorConfig.INSTANCE.shouldShowTrim(slot);
+        float trimOpacity = appliesSettings ? ArmorConfig.INSTANCE.getTrimOpacity(slot) : 1.0F;
         ArmorRenderContext.State previousState =
-                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings);
+                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings, trimVisible, trimOpacity, isElytra);
         try {
             equipmentRenderer.render(layerType, equipmentAsset, model, modelState, armorStack, matrices, queue, light, overlay);
         } finally {

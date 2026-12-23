@@ -40,9 +40,6 @@ public abstract class ArmorFeatureRendererMixin {
         }
 
         if (stack.is(Items.ELYTRA)) {
-            if (!ArmorConfig.INSTANCE.shouldKeepElytraVisible()) {
-                ci.cancel();
-            }
             return;
         }
 
@@ -99,7 +96,9 @@ public abstract class ArmorFeatureRendererMixin {
                 && (!isOtherPlayer(state) || ArmorConfig.INSTANCE.shouldHideForOtherPlayers());
         float opacity = appliesSettings ? ArmorConfig.INSTANCE.getArmorOpacity(slot) : 1.0F;
         ArmorRenderContext.State previousState =
-                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings);
+                ArmorRenderContext.setCurrentState(slot, opacity, appliesSettings,
+                        !appliesSettings || ArmorConfig.INSTANCE.shouldShowTrim(slot),
+                        appliesSettings ? ArmorConfig.INSTANCE.getTrimOpacity(slot) : 1.0F, false);
         try {
             renderer.renderLayers(layerType, equipmentAsset, model, modelState, armorStack,
                     matrices, queue, light, outlineColor);
