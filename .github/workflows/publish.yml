@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - v0.40.2
+      - v0.40.2-retry
 
 permissions:
   contents: read
@@ -11,6 +12,7 @@ permissions:
 jobs:
   publish:
     name: ${{ matrix.project }}
+    if: github.ref_name != 'v0.40.2-retry' || matrix.retry-skip != true
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -18,6 +20,7 @@ jobs:
       matrix:
         include:
           - project: ArmorVisibility-Fabric
+            retry-skip: true
             java: "21"
             loader: fabric
             game-versions: |
@@ -33,6 +36,7 @@ jobs:
               1.21.10
               1.21.11
           - project: ArmorVisibility-Fabric-26.1-26.3
+            retry-skip: true
             java: "25"
             loader: fabric
             game-versions: |
@@ -42,12 +46,14 @@ jobs:
               26.2
               26.3
           - project: ArmorVisibility-Fabric-26.4-26.4.1
+            retry-skip: true
             java: "25"
             loader: fabric
             game-versions: |
               26.4
               26.4.1
           - project: ArmorVisibility-Quilt
+            retry-skip: true
             java: "21"
             loader: quilt
             game-versions: |
@@ -63,6 +69,7 @@ jobs:
               1.21.10
               1.21.11
           - project: ArmorVisibility-Quilt-26.1-26.3
+            retry-skip: true
             java: "25"
             loader: quilt
             game-versions: |
@@ -72,6 +79,7 @@ jobs:
               26.2
               26.3
           - project: ArmorVisibility-Quilt-26.4-26.4.1
+            retry-skip: true
             java: "25"
             loader: quilt
             game-versions: |
@@ -219,11 +227,13 @@ jobs:
             loader: neoforge
             game-versions: "26.3"
           - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4
+            retry-skip: true
             os: windows-latest
             java: "25"
             loader: neoforge
             game-versions: "26.4"
           - project: ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1
+            retry-skip: true
             os: windows-latest
             java: "25"
             loader: neoforge
@@ -254,7 +264,9 @@ jobs:
         id: release
         shell: bash
         run: |
-          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          version=${GITHUB_REF_NAME#v}
+          version=${version%-retry}
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Build mod (Unix)
         if: runner.os != 'Windows'
@@ -282,3 +294,4 @@ jobs:
           loaders: ${{ matrix.loader }}
           game-versions: ${{ matrix.game-versions }}
           environment: client
+          modrinth-unfeature-mode: none

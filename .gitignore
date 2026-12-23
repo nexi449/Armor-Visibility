@@ -78,6 +78,26 @@ ArmorVisibilty-Neoforge-1.21.1-26.3/*/*
 !ArmorVisibilty-Neoforge-1.21.1-26.3/*/src/
 !ArmorVisibilty-Neoforge-1.21.1-26.3/*/src/**
 
+# Keep build inputs for the Forge and NeoForge release modules.
+!ArmorVisibilty-Forge-1.21.1-26.3/*/build.gradle
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradle.properties
+!ArmorVisibilty-Forge-1.21.1-26.3/*/settings.gradle
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradlew
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradlew.bat
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradle/
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradle/wrapper/
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibilty-Forge-1.21.1-26.3/*/gradle/wrapper/gradle-wrapper.properties
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/build.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradle.properties
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/settings.gradle
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradlew
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradlew.bat
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradle/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradle/wrapper/
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradle/wrapper/gradle-wrapper.jar
+!ArmorVisibilty-Neoforge-1.21.1-26.3/*/gradle/wrapper/gradle-wrapper.properties
+
 !ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/build.gradle
 !ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/gradle.properties
 !ArmorVisibilty-Neoforge-1.21.1-26.3/26.4/settings.gradle

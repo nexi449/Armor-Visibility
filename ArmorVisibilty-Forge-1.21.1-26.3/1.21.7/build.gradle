@@ -1,0 +1,78 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+    id 'net.minecraftforge.renamer' version '1.1.8'
+}
+
+version = project.mod_version
+group = project.maven_group
+base.archivesName = project.archives_base_name
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(project.java_version.toInteger())
+
+renamer.enableMixinRefmaps {
+    config "${project.mod_id}.mixins.json"
+    refMap = "${project.mod_id}.refmap.json"
+}
+
+minecraft {
+    if (project.minecraft_version.startsWith('1.21.')) {
+        mappings channel: 'official', version: project.minecraft_version
+    }
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            args "--mixin.config=${project.mod_id}.mixins.json"
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        register('client')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+    if (project.minecraft_version.startsWith('26.')) {
+        annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.java_version.toInteger()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') {
+        expand 'version': project.version
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        attributes['MixinConfigs'] = "${project.mod_id}.mixins.json"
+    }
+}
+
+renamer.classes(tasks.named('jar', Jar)) {
+    archiveClassifier = 'srg'
+    mappings renamer.mixin.generatedMappings
+}
+
+renamer.mappings(minecraft.dependency.toSrg)
+
+tasks.named('renameJar') {
+    javaLauncher.set(javaToolchains.launcherFor { spec ->
+        spec.languageVersion = JavaLanguageVersion.of(project.java_version.toInteger())
+    })
+}
