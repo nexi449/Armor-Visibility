@@ -1,0 +1,253 @@
+{
+  "include": [
+    {
+      "project": "ArmorVisibility-Fabric",
+      "java": "21",
+      "loader": "fabric",
+      "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11"
+    },
+    {
+      "project": "ArmorVisibility-Fabric-26.1-26.3",
+      "java": "25",
+      "loader": "fabric",
+      "game_versions": "26.1\n26.1.1\n26.1.2\n26.2\n26.3"
+    },
+    {
+      "project": "ArmorVisibility-Fabric-26.4-26.4.1",
+      "java": "25",
+      "loader": "fabric",
+      "game_versions": "26.4\n26.4.1"
+    },
+    {
+      "project": "ArmorVisibility-Quilt",
+      "java": "21",
+      "loader": "quilt",
+      "game_versions": "1.21.1\n1.21.2\n1.21.3\n1.21.4\n1.21.5\n1.21.6\n1.21.7\n1.21.8\n1.21.9\n1.21.10\n1.21.11"
+    },
+    {
+      "project": "ArmorVisibility-Quilt-26.1-26.3",
+      "java": "25",
+      "loader": "quilt",
+      "game_versions": "26.1\n26.1.1\n26.1.2\n26.2\n26.3"
+    },
+    {
+      "project": "ArmorVisibility-Quilt-26.4-26.4.1",
+      "java": "25",
+      "loader": "quilt",
+      "game_versions": "26.4\n26.4.1"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.1",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.1"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.3",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.3"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.4",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.4"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.5",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.5"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.6",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.6"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.7",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.7"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.8",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.8"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.9",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.9"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.10",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.10"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/1.21.11",
+      "os": "windows-latest",
+      "java": "21",
+      "java25_toolchain": true,
+      "loader": "forge",
+      "game_versions": "1.21.11"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/26.1",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "forge",
+      "game_versions": "26.1\n26.1.1\n26.1.2"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/26.2",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "forge",
+      "game_versions": "26.2"
+    },
+    {
+      "project": "ArmorVisibilty-Forge-1.21.1-26.3/26.3",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "forge",
+      "game_versions": "26.3"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.1",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.1"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.2",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.2"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.3",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.3"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.4",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.4"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.5",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.5"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.6",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.6"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.7",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.7"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.8",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.8"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.9",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.9"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.10",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.10"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/1.21.11",
+      "os": "windows-latest",
+      "java": "21",
+      "loader": "neoforge",
+      "game_versions": "1.21.11"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/26.1",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "neoforge",
+      "game_versions": "26.1\n26.1.1\n26.1.2"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/26.2",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "neoforge",
+      "game_versions": "26.2"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/26.3",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "neoforge",
+      "game_versions": "26.3"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/26.4",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "neoforge",
+      "game_versions": "26.4"
+    },
+    {
+      "project": "ArmorVisibilty-Neoforge-1.21.1-26.3/26.4.1",
+      "os": "windows-latest",
+      "java": "25",
+      "loader": "neoforge",
+      "game_versions": "26.4.1"
+    }
+  ]
+}

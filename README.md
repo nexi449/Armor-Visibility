@@ -37,16 +37,6 @@ ArmorVisibility supports Fabric, Quilt, Forge and NeoForge for their supported M
 
 ---
 
-## Publishing new versions
-
-The automated publishing workflow runs when the `v0.40.2` tag is pushed. It builds and publishes all supported Fabric, Quilt, Forge, and NeoForge loader/version artifacts to Modrinth and CurseForge with the matching loader and Minecraft version tags. Release notes are read from [`CHANGELOG.md`](./CHANGELOG.md).
-
-Official Forge builds are not available for Minecraft 26.x, so those versions use NeoForge.
-
-Before publishing, configure the GitHub Actions secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`, and the repository variable `CURSEFORGE_PROJECT_ID`. `CURSEFORGE_TOKEN` must be an author upload token from [CurseForge's author token page](https://authors-old.curseforge.com/account/api-tokens); the newer CurseForge for Studios API key is for a different API. Never put tokens in source files or workflow YAML.
-
----
-
 ## Links
 
 - [Modrinth](https://modrinth.com/project/armorvisibility)
