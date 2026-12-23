@@ -39,6 +39,8 @@ ArmorVisibility supports Fabric, Quilt, Forge and NeoForge for their supported M
 
 The `Publish existing 0.40.2 builds` workflow can republish the saved JAR artifacts from GitHub Actions run `51457668549` without running Gradle builds or deleting earlier uploads. Existing 0.40.2 files remain and duplicate versions may be created.
 
+To publish those saved artifacts to CurseForge without uploading to Modrinth again, use the `Publish saved 0.40.2 builds to CurseForge only` workflow. It also skips builds and deletion.
+
 ---
 
 ## Links
