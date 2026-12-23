@@ -4,7 +4,7 @@ on:
   push:
     tags:
       - v0.40.2
-      - v0.40.2-retry
+      - v0.40.2-retry*
 
 permissions:
   contents: read
@@ -12,7 +12,6 @@ permissions:
 jobs:
   publish:
     name: ${{ matrix.project }}
-    if: github.ref_name != 'v0.40.2-retry' || matrix.retry-skip != true
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
@@ -241,6 +240,7 @@ jobs:
 
     steps:
       - name: Check publishing configuration
+        if: ${{ !startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true }}
         shell: bash
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
@@ -252,8 +252,10 @@ jobs:
           test -n "$CURSEFORGE_PROJECT_ID" || { echo "::error::Add the CURSEFORGE_PROJECT_ID repository variable."; exit 1; }
 
       - uses: actions/checkout@v4
+        if: ${{ !startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true }}
 
       - uses: actions/setup-java@v4
+        if: ${{ !startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true }}
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
@@ -262,24 +264,26 @@ jobs:
 
       - name: Get release version
         id: release
+        if: ${{ !startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true }}
         shell: bash
         run: |
           version=${GITHUB_REF_NAME#v}
-          version=${version%-retry}
+          version=${version%%-retry*}
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Build mod (Unix)
-        if: runner.os != 'Windows'
+        if: ${{ runner.os != 'Windows' && (!startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true) }}
         working-directory: ${{ matrix.project }}
         run: bash ./gradlew --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Build mod (Windows)
-        if: runner.os == 'Windows'
+        if: ${{ runner.os == 'Windows' && (!startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true) }}
         shell: pwsh
         working-directory: ${{ matrix.project }}
         run: .\gradlew.bat --no-daemon build "-Pmod_version=${{ steps.release.outputs.version }}"
 
       - name: Publish to Modrinth and CurseForge
+        if: ${{ !startsWith(github.ref_name, 'v0.40.2-retry') || matrix.retry-skip != true }}
         uses: Kira-NT/mc-publish@v3
         with:
           modrinth-id: armorvisibility
