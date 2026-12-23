@@ -35,6 +35,10 @@ ArmorVisibility gives you control over which armor pieces are visible.
 
 ArmorVisibility supports Fabric, Quilt, Forge and NeoForge for their supported Minecraft versions from 1.21.1 through 1.21.11 and 26.1 through 26.4.1.
 
+## Publishing existing 0.40.2 builds
+
+The `Publish existing 0.40.2 builds` workflow can republish the saved JAR artifacts from GitHub Actions run `51457668549` without running Gradle builds or deleting earlier uploads. Existing 0.40.2 files remain and duplicate versions may be created.
+
 ---
 
 ## Links
